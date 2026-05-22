@@ -1,0 +1,115 @@
+                                   DIGITAL LIBRARY DATABASE SCHEMA
+====================================================================================================
+
++----------------------+
+|       authors        |
++----------------------+
+| author_id   (PK)     |
+| full_name           |
+| title               |
++----------------------+
+           |
+           | 1
+           |
+           | writes
+           |
+           | many
++----------------------+
+|        books         |
++----------------------+
+| book_id     (PK)     |
+| title               |
+| subject_category    |
+| version_number      |
+| year_published      |
+| author_id   (FK)    |
++----------------------+
+           |
+           | 1
+           |
+           | contains
+           |
+           | many
++----------------------+
+|    book_contents     |
++----------------------+
+| content_id   (PK)    |
+| book_id      (FK)    |
+| file_name           |
+| file_type           |
+| file_path           |
+| file_size           |
++----------------------+
+
+
++----------------------+
+|       viewers        |
++----------------------+
+| viewer_id   (PK)     |
+| full_name           |
+| gmail_address       |
++----------------------+
+           |
+           | 1
+           |
+           | has
+           |
+           | 1
++----------------------+
+|     memberships      |
++----------------------+
+| membership_id (PK)   |
+| viewer_id     (FK)   |
+| start_date          |
+| end_date            |
+| status              |
++----------------------+
+
+
++----------------------+
+|       admins         |
++----------------------+
+| admin_id    (PK)     |
+| full_name           |
+| username            |
+| password            |
++----------------------+
+
+
++----------------------+
+|      comments        |
++----------------------+
+| comment_id   (PK)    |
+| viewer_id    (FK)    |
+| book_id      (FK)    |
+| message             |
+| comment_date        |
++----------------------+
+
++----------------------+
+|        likes         |
++----------------------+
+| like_id      (PK)    |
+| viewer_id    (FK)    |
+| book_id      (FK)    |
+| like_date           |
++----------------------+
+
++----------------------+
+|       shares         |
++----------------------+
+| share_id     (PK)    |
+| viewer_id    (FK)    |
+| book_id      (FK)    |
+| platform            |
+| share_date          |
++----------------------+
+
++----------------------+
+|        views         |
++----------------------+
+| view_id      (PK)    |
+| viewer_id    (FK)    |
+| book_id      (FK)    |
+| view_date           |
++----------------------+
